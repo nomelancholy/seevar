@@ -26,7 +26,7 @@ const NAV_ITEMS = [
     href: "/referees",
     label: "심판 정보",
     Icon: CircleUser,
-    description: "주심·부심·VAR 등 심판 정보와 경기별 배정·평가를 볼 수 있습니다.",
+    description: "팬 평가로 본 시즌 심판 랭킹과 심판별 배정·평가를 볼 수 있습니다.",
   },
   {
     href: "/teams",

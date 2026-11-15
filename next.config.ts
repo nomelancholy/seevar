@@ -24,6 +24,10 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // 시즌 심판 랭킹은 심판 정보(/referees) 메인으로 옮겼다. 쿼리(year·league·role)는 그대로 넘어간다
+  async redirects() {
+    return [{ source: "/referees/rankings", destination: "/referees", permanent: true }];
+  },
   // 경기 일정 JSON 33개 등 대량 일괄 업로드 시 Chrome 등에서 body 크기 제한에 걸리지 않도록
   experimental: {
     serverActions: {

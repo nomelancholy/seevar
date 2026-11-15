@@ -33,14 +33,16 @@ const IFAB_LAWS_URL = "https://www.theifab.com/"
 
 type SiteNavProps = { user: NavUser | null; unreadNotificationCount?: number };
 
+// 1024~1279px에서는 메뉴 자리가 모자라 소셜 아이콘은 넓은 화면에서만 (모바일 시트에는 항상 있음)
 const socialIconClass =
-  "p-2 rounded-full text-muted-foreground hover:text-foreground transition-colors shrink-0"
+  "hidden xl:inline-flex p-2 rounded-full text-muted-foreground hover:text-foreground transition-colors shrink-0"
 
 export function SiteNav({ user, unreadNotificationCount = 0 }: SiteNavProps) {
   const navLinks = [
     { href: "/about", label: "서비스 소개" },
     { href: "/notice", label: "공지사항" },
     { href: "/matches", label: "경기 기록" },
+    { href: "/moments", label: "쟁점 순간" },
     { href: "/referees", label: "심판 정보" },
     { href: "/teams", label: "팀 정보" },
   ];
@@ -179,7 +181,7 @@ export function SiteNav({ user, unreadNotificationCount = 0 }: SiteNavProps) {
       </div>
 
       {/* 데스크톱: 메뉴 링크 — 중앙 균형 배치 / 모바일: 햄버거 메뉴로 대체 */}
-      <div className="hidden lg:flex flex-1 items-center justify-center gap-4 lg:gap-8 xl:gap-14 text-sm xl:text-base font-bold tracking-widest font-mono min-w-0">
+      <div className="hidden lg:flex flex-1 items-center justify-center gap-4 2xl:gap-10 text-sm xl:text-base font-bold tracking-normal xl:tracking-widest font-mono min-w-0">
         {navLinks.map(({ href, label }) => (
           <Link
             key={href}

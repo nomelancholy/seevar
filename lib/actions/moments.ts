@@ -2,7 +2,7 @@
 
 import { revalidatePath, revalidateTag } from "next/cache"
 import type { ReactionType } from "@prisma/client"
-import { getCurrentUser } from "@/lib/auth"
+import { getCurrentUser, getIsAdmin } from "@/lib/auth"
 import { prisma } from "@/lib/prisma"
 import { getMatchDetailPath } from "@/lib/match-url"
 import { XP_MOMENT_CREATE, XP_BEST_MOMENT } from "@/lib/utils/xp"
@@ -12,6 +12,7 @@ import { normalizeDecisionCategory } from "@/lib/decision-categories"
 export type CreateMomentResult = { ok: true; momentId: string } | { ok: false; error: string }
 export type UpdateMomentResult = { ok: true } | { ok: false; error: string }
 export type DeleteMomentResult = { ok: true } | { ok: false; error: string }
+export type SetMomentVideoResult = { ok: true; videoUrl: string | null } | { ok: false; error: string }
 export type ToggleMomentSeeVarResult =
   | { ok: true; seeVarCount: number; alreadyClicked: boolean }
   | { ok: false; error: string }
@@ -264,4 +265,34 @@ export async function toggleMomentSeeVar(momentId: string): Promise<ToggleMoment
   revalidatePath("/")
   revalidatePath("/matches")
   return { ok: true, seeVarCount: moment.seeVarCount + 1, alreadyClicked: false }
+}
+
+/** 관리자 전용: 쟁점 순간에 제작한 영상(YouTube/Instagram 링크 또는 업로드 URL)을 붙이거나 뗀다 */
+export async function setMomentVideo(
+  momentId: string,
+  videoUrl: string | null
+): Promise<SetMomentVideoResult> {
+  const user = await getCurrentUser()
+  if (!getIsAdmin(user)) return { ok: false, error: "권한이 없습니다." }
+
+  const trimmed = videoUrl?.trim() || null
+  if (trimmed) {
+    let parsed: URL
+    try {
+      parsed = new URL(trimmed)
+    } catch {
+      return { ok: false, error: "올바른 영상 URL을 입력해 주세요." }
+    }
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+      return { ok: false, error: "http(s) 주소만 등록할 수 있습니다." }
+    }
+    if (trimmed.length > 1000) return { ok: false, error: "URL이 너무 깁니다." }
+  }
+
+  const moment = await prisma.moment.findUnique({ where: { id: momentId }, select: { id: true } })
+  if (!moment) return { ok: false, error: "모멘트를 찾을 수 없습니다." }
+
+  await prisma.moment.update({ where: { id: momentId }, data: { videoUrl: trimmed } })
+  revalidatePath("/moments")
+  return { ok: true, videoUrl: trimmed }
 }

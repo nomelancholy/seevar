@@ -414,6 +414,10 @@ model Moment {
    * 판정 유형 key (lib/decision-categories.ts). 선택 항목이며 미분류는 null
    */
   category            String?
+  /**
+   * 운영자가 제작해 붙인 쟁점 순간 영상 (YouTube/Instagram 링크 또는 업로드한 영상 URL)
+   */
+  videoUrl            String?
 
   comments  Comment[]
   reactions Reaction[]
