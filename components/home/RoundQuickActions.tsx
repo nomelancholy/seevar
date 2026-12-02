@@ -466,11 +466,13 @@ function MatchPicker({
 export function RoundQuickActions({
   leagueName,
   roundNumber,
+  roundLabel,
   matches,
   placement = "standalone",
 }: {
   leagueName: string
   roundNumber: number
+  roundLabel?: string | null
   matches: RoundActionMatch[]
   placement?: "standalone" | "header"
 }) {
@@ -565,7 +567,7 @@ export function RoundQuickActions({
               {action === "rating" ? "이 라운드 심판 평가" : "라운드 쟁점 순간 만들기"}
             </DialogTitle>
             <DialogDescription>
-              {leagueName} · Round {roundNumber}
+              {leagueName} · {roundLabel ?? `Round ${roundNumber}`}
               {!ratingMatch ? " · 먼저 경기를 선택해주세요." : ""}
             </DialogDescription>
           </DialogHeader>

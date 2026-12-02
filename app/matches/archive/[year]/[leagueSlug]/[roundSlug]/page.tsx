@@ -1,3 +1,4 @@
+import { getRoundStageLabel } from "@/lib/round-label"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { unstable_cache } from "next/cache"
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     select: { number: true, slug: true, league: { select: { name: true, slug: true } } },
   })
   if (!round) return fallback
-  const label = `${year} ${round.league.name} ${round.number}라운드`
+  const label = `${year} ${round.league.name} ${getRoundStageLabel(year, round.league.slug, round.number) ?? `${round.number}라운드`}`
   const title = `${label} 경기 기록 | SEE VAR`
   const description = `${label} 경기 일정·결과와 심판 배정, 팬들이 뽑은 베스트/워스트 심판, 판정 쟁점 순간을 확인하세요.`
   return buildPageMetadata({

@@ -1,3 +1,4 @@
+import { getRoundStageLabel } from "@/lib/round-label"
 import { unstable_cache } from "next/cache"
 import { getServerSession } from "next-auth"
 import { prisma } from "@/lib/prisma"
@@ -63,6 +64,7 @@ type RefFeedback = {
 type RoundHighlight = {
   leagueName: string
   roundNumber: number
+  roundLabel: string | null
   bestByRole: Partial<Record<string, RoundRefereeCard<RefFeedback>>>
   worstByRole: Partial<Record<string, RoundRefereeCard<RefFeedback>>>
   allRoundReferees: RoundRefereeStat[]
@@ -353,6 +355,7 @@ export default async function HomePage() {
     return {
       leagueName: round.league.name,
       roundNumber: round.number,
+      roundLabel: getRoundStageLabel(round.league.season.year, round.league.slug, round.number),
       bestByRole,
       worstByRole,
       allRoundReferees,
@@ -454,7 +457,7 @@ export default async function HomePage() {
                     h && (
                       <div key={`${h.leagueName}-${h.roundNumber}`} className="space-y-2">
                         <p className="font-mono text-[10px] text-muted-foreground uppercase tracking-widest px-1">
-                          {h.leagueName} · Round {h.roundNumber}
+                          {h.leagueName} · {h.roundLabel ?? `Round ${h.roundNumber}`}
                         </p>
                         <RoundRefereeBestWorstSection
                           bestByRole={h.bestByRole}
@@ -476,7 +479,9 @@ export default async function HomePage() {
             k1Matches={k1Matches}
             k2Matches={k2Matches}
             k1RoundNumber={k1Round1?.number ?? 1}
+            k1RoundLabel={k1Round1 ? getRoundStageLabel(k1Round1.league.season.year, k1Round1.league.slug, k1Round1.number) : null}
             k2RoundNumber={k2Round1?.number ?? 1}
+            k2RoundLabel={k2Round1 ? getRoundStageLabel(k2Round1.league.season.year, k2Round1.league.slug, k2Round1.number) : null}
             hasK1Focus={k1Round1 !== null}
             hasK2Focus={k2Round1 !== null}
           />
@@ -497,7 +502,7 @@ export default async function HomePage() {
                       (h.youtubeEmbedUrl || h.instagramEmbedUrl) && (
                         <div key={`${h.leagueName}-${h.roundNumber}`} className="space-y-3 md:space-y-4">
                           <p className="font-mono text-[10px] text-muted-foreground uppercase tracking-widest">
-                            {h.leagueName} · Round {h.roundNumber}
+                            {h.leagueName} · {h.roundLabel ?? `Round ${h.roundNumber}`}
                           </p>
                           <div className="flex flex-col gap-4 md:gap-6">
                             {h.youtubeEmbedUrl && (

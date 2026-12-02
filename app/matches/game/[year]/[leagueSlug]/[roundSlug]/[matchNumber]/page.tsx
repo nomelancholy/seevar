@@ -1,3 +1,4 @@
+import { getRoundStageLabel } from "@/lib/round-label"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { unstable_cache } from "next/cache"
@@ -77,7 +78,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const round = match.round
   const mainReferee = match.matchReferees.find((mr) => mr.role === "MAIN")?.referee.name
   const description =
-    `${round.league.season.year} ${round.league.name} ${round.number}라운드 ` +
+    `${round.league.season.year} ${round.league.name} ${getRoundStageLabel(round.league.season.year, round.league.slug, round.number) ?? `${round.number}라운드`} ` +
     `${match.homeTeam.name} vs ${match.awayTeam.name}` +
     `${mainReferee ? ` (주심 ${mainReferee})` : ""}. 팬들이 매긴 심판 평점과 한줄평, 판정 쟁점 순간을 확인하세요.`
   return buildPageMetadata({ title, description, path: getMatchDetailPath(match) })

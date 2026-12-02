@@ -1,5 +1,6 @@
 "use client"
 
+import { getRoundStageLabel } from "@/lib/round-label"
 import { useState, useEffect, useRef } from "react"
 import { useRouter, usePathname } from "next/navigation"
 import { ChevronDown, Loader2 } from "lucide-react"
@@ -272,7 +273,7 @@ export function ArchiveFilters({
               <span>
                 {rounds.length === 0
                   ? "—"
-                  : `ROUND ${rounds.find((r) => r.slug === roundValue)?.number ?? currentRoundSlug}`}
+                  : getRoundStageLabel(currentYear, currentLeagueSlug, rounds.find((r) => r.slug === roundValue)?.number ?? 0) ?? `ROUND ${rounds.find((r) => r.slug === roundValue)?.number ?? currentRoundSlug}`}
               </span>
               <ChevronDown
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none"
@@ -293,7 +294,7 @@ export function ArchiveFilters({
                       if (r.slug !== roundValue) updateRound(r.slug)
                     }}
                   >
-                    ROUND {r.number}
+                    {getRoundStageLabel(currentYear, currentLeagueSlug, r.number) ?? `ROUND ${r.number}`}
                   </button>
                 ))}
               </div>

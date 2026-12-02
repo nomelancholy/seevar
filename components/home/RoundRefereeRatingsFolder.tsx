@@ -28,6 +28,7 @@ export type RoundRefereeStat = {
 type RoundHighlightForFolder = {
   leagueName: string
   roundNumber: number
+  roundLabel?: string | null
   allRoundReferees: RoundRefereeStat[]
 }
 
@@ -86,7 +87,7 @@ export function RoundRefereeRatingsFolder({ highlights }: Props) {
               >
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
                   <p className="font-mono text-[10px] md:text-xs text-muted-foreground uppercase tracking-widest">
-                    {h.leagueName} · Round {h.roundNumber}
+                    {h.leagueName} · {h.roundLabel ?? `Round ${h.roundNumber}`}
                   </p>
                   {isFirstBlock && (
                     <div className="relative inline-block">

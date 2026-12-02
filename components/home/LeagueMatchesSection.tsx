@@ -14,12 +14,14 @@ export type FocusMatchItem = RoundActionMatch
 function LeagueBlock({
   leagueName,
   roundNumber,
+  roundLabel,
   matches,
   open,
   onToggle,
 }: {
   leagueName: string
   roundNumber: number
+  roundLabel?: string | null
   matches: FocusMatchItem[]
   open: boolean
   onToggle: () => void
@@ -32,15 +34,15 @@ function LeagueBlock({
           className="order-1 flex min-w-0 flex-1 items-stretch text-left"
           onClick={onToggle}
           aria-expanded={open}
-          aria-label={`${leagueName} ${roundNumber}라운드 경기 ${open ? "접기" : "펼치기"}`}
+          aria-label={`${leagueName} ${roundLabel ?? `${roundNumber}라운드`} 경기 ${open ? "접기" : "펼치기"}`}
         >
           <div className="bg-primary text-primary-foreground flex shrink-0 items-center px-3 md:px-4 py-1.5 md:py-2 gap-2">
             <span className="text-xl md:text-2xl font-black italic tracking-tighter">
-              {roundNumber}
+              {roundLabel ?? roundNumber}
             </span>
-            <span className="text-[8px] md:text-xs font-bold uppercase tracking-widest">
+            {!roundLabel && <span className="text-[8px] md:text-xs font-bold uppercase tracking-widest">
               round
-            </span>
+            </span>}
           </div>
           <div className="flex min-w-0 flex-1 items-center px-3 md:px-6">
             <span className="truncate text-[10px] font-black italic tracking-widest uppercase md:text-sm">
@@ -52,6 +54,7 @@ function LeagueBlock({
           <RoundQuickActions
             leagueName={leagueName}
             roundNumber={roundNumber}
+            roundLabel={roundLabel}
             matches={matches}
             placement="header"
           />
@@ -61,7 +64,7 @@ function LeagueBlock({
           onClick={onToggle}
           className="order-2 flex w-11 shrink-0 items-center justify-center border-l border-border text-foreground transition-colors hover:text-primary md:order-3 md:w-12"
           aria-expanded={open}
-          aria-label={`${leagueName} ${roundNumber}라운드 경기 ${open ? "접기" : "펼치기"}`}
+          aria-label={`${leagueName} ${roundLabel ?? `${roundNumber}라운드`} 경기 ${open ? "접기" : "펼치기"}`}
         >
           <ChevronDown
             className={`size-4 md:size-5 league-arrow ${open ? "open" : ""}`}
@@ -115,6 +118,8 @@ function LeagueBlock({
 type Props = {
   k1Matches?: FocusMatchItem[]
   k2Matches?: FocusMatchItem[]
+  k1RoundLabel?: string | null
+  k2RoundLabel?: string | null
   k1RoundNumber?: number
   k2RoundNumber?: number
   hasK1Focus?: boolean
@@ -124,6 +129,8 @@ type Props = {
 export function LeagueMatchesSection({
   k1Matches = [],
   k2Matches = [],
+  k1RoundLabel,
+  k2RoundLabel,
   k1RoundNumber = 1,
   k2RoundNumber = 1,
   hasK1Focus = false,
@@ -142,6 +149,7 @@ export function LeagueMatchesSection({
         <LeagueBlock
           leagueName="K League 1"
           roundNumber={k1RoundNumber}
+          roundLabel={k1RoundLabel}
           matches={k1Matches}
           open={k1Open}
           onToggle={() => setK1Open((o) => !o)}
@@ -151,6 +159,7 @@ export function LeagueMatchesSection({
         <LeagueBlock
           leagueName="K League 2"
           roundNumber={k2RoundNumber}
+          roundLabel={k2RoundLabel}
           matches={k2Matches}
           open={k2Open}
           onToggle={() => setK2Open((o) => !o)}

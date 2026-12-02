@@ -1,3 +1,4 @@
+import { getRoundStageLabel } from "@/lib/round-label"
 /**
  * 라운드 판정 리포트 자료.
  * 운영자가 라운드 리뷰(영상·카드뉴스)를 만들 때 매번 손으로 모으던 수치를 한 번에 정리한다.
@@ -190,7 +191,7 @@ export async function getRoundReport(roundId: string): Promise<RoundReport | nul
     .sort((a, b) => b.count - a.count || categoryOrder.indexOf(a.label) - categoryOrder.indexOf(b.label))
 
   return {
-    title: `${round.league.season.year} ${round.league.name} ${round.number}라운드`,
+    title: `${round.league.season.year} ${round.league.name} ${getRoundStageLabel(round.league.season.year, round.league.slug, round.number) ?? `${round.number}라운드`}`,
     participation: {
       votes: reviews.length,
       voters: new Set(reviews.map((review) => review.userId)).size,
